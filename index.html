@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>FitPro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="FitPro">
+<meta name="theme-color" content="#D3E2F1">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#D3E2F1;--blue:#1F4E8C;--ink:#12263F;--sub:#3E5878;--mute:#4A6280;--soft:#E6EFF8;--pale:#F2F6FB;--line:#E4ECF4;--orange:#F0711E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:var(--blue);text-decoration:none}
+:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+.scr{position:relative;max-width:460px;margin:0 auto;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;gap:20px;padding:max(20px,calc(env(safe-area-inset-top) + 12px)) 20px max(12px,calc(env(safe-area-inset-bottom) + 6px))}
+.gt{font-family:'Space Grotesk',sans-serif;font-weight:700}
+.cap{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--sub)}
+.card{flex:1;background:#fff;border-radius:28px;box-shadow:0 6px 24px rgba(18,38,63,.10);display:flex;flex-direction:column}
+.pill{background:#fff;border-radius:999px;box-shadow:0 1px 2px rgba(18,38,63,.08);display:flex;align-items:center}
+.nw{white-space:nowrap}
+.hid{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:relative;display:flex;align-items:center;justify-content:center;height:48px}
+.streak{position:absolute;left:0;top:4px;gap:6px;padding:8px 14px 8px 10px}
+.logo{display:flex;align-items:center;gap:8px}
+.logo i{width:34px;height:34px;border-radius:10px;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.logo b{font-size:28px;letter-spacing:-.5px}
+.row{display:flex;align-items:center;gap:12px;padding:7px 0;min-height:48px;border-bottom:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-top:0;text-align:left}
+.num{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--blue);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.num.on{background:var(--blue)}
+.big{height:56px;border:0;border-radius:16px;background:var(--blue);color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;width:100%}
+.big.done{background:var(--soft);color:var(--blue);font-weight:700}
+.tabs{height:60px;flex-shrink:0;background:#fff;border-radius:20px;box-shadow:0 4px 16px rgba(18,38,63,.10);padding:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;position:sticky;bottom:max(8px,env(safe-area-inset-bottom))}
+.tabs a{border-radius:14px;color:var(--mute);display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600}
+.tabs a[aria-current]{background:var(--soft);color:var(--blue)}
+.swap{width:44px;height:44px;margin:-4px 0;border:0;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.menu.daym{top:120px;left:12px;right:12px}
+.menu.daym button{height:60px}
+.tag{background:#FFE9DA;color:#C2500F!important;border-radius:999px;padding:3px 8px;font-weight:700}
+</style>
+<style>
+.hdr{display:flex;align-items:center;justify-content:space-between;height:44px}
+.round{width:44px;height:44px;border:0;justify-content:center}
+.clock{height:44px;padding:0 12px;gap:6px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:6px}
+.bars i{height:6px;border-radius:3px;background:#B3C8DE}
+.bars i.on{background:var(--blue)}
+.sc{padding:20px 24px 28px;gap:20px}
+.pic{height:168px;border-radius:20px;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pic svg{width:100%;max-width:300px;height:auto}
+.ttl{display:flex;flex-direction:column;gap:10px;padding-right:56px}
+.ttl h1{margin:0;font-size:clamp(28px,9vw,38px);line-height:1.1}
+.dots{display:flex;gap:8px}
+.dots i{width:28px;height:28px;border-radius:999px;background:var(--soft);color:var(--sub);font-size:13px;font-weight:600;font-style:normal;display:flex;align-items:center;justify-content:center}
+.dots i.on{background:var(--blue);color:#fff;font-weight:700}
+.note{background:var(--pale);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:4px}
+.note b{font-size:20px;font-weight:600}
+.log{display:flex;gap:10px;margin-top:-8px}
+.log label{flex:1;height:56px;border:2px solid var(--blue);border-radius:14px;background:#fff;padding:6px 12px;display:flex;flex-direction:column;justify-content:center;gap:1px;cursor:text}
+.log span{font-size:11px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--sub)}
+.log input{border:0;outline:0;padding:0;margin:0;width:100%;background:transparent;font-size:18px;font-weight:600}
+.back{position:fixed;left:max(0px,calc(50% - 230px));top:50%;transform:translateY(-50%);width:44px;height:96px;display:flex;align-items:center;z-index:3}
+.back i{width:30px;height:64px;border-radius:0 16px 16px 0;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 16px rgba(31,78,140,.30)}
+.next{position:fixed;right:max(36px,calc(50% - 194px));top:50%;transform:translateY(-50%);width:64px;height:64px;border:0;border-radius:999px;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(31,78,140,.35);z-index:3;padding:0}
+.sc{position:relative}
+.rest{position:absolute;inset:0;z-index:4;background:#fff;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;text-align:center}
+.ring{position:relative;width:min(230px,62vw);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:14}
+.ring .fg{stroke:var(--blue);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
+.ring div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.ring b{font-size:clamp(44px,15vw,60px);line-height:1;font-variant-numeric:tabular-nums}
+.rbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:300px}
+.rbtns button{height:48px;border:2px solid #D5E1EE;border-radius:14px;background:#fff;color:var(--blue);font-size:16px;font-weight:700}
+.rbtns .skip{grid-column:1/-1;border:0;background:var(--blue);color:#fff;height:56px;font-size:17px}
+.rest.go .fg{stroke:var(--orange)}
+.nextl{position:fixed;right:max(28px,calc(50% - 202px));top:calc(50% + 40px);width:80px;text-align:center;white-space:nowrap;font-size:12px;font-weight:600;color:var(--blue);z-index:3}
+</style>
+<style>
+@keyframes fp-pop{from{transform:scale(.3);opacity:0}60%{transform:scale(1.12);opacity:1}}
+@keyframes fp-draw{from{stroke-dashoffset:60}}
+@keyframes fp-ring{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.9);opacity:0}}
+@keyframes fp-burst{from{transform:translate(0,0) rotate(0deg) scale(.2);opacity:0}}
+@keyframes fp-float{0%,100%{translate:0 0}50%{translate:0 -6px}}
+@keyframes fp-badge{from{transform:scale(0) translateY(8px);opacity:0}70%{transform:scale(1.25)}}
+@keyframes fp-flame{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.burst{position:relative;height:188px;border-radius:20px;background:var(--soft);overflow:hidden}
+.burst>div{position:absolute}
+.fp-check{left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:999px;background:var(--blue);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(31,78,140,.35);animation:fp-pop .7s cubic-bezier(.2,.9,.3,1.2) both}
+.fp-tick{stroke-dasharray:60;animation:fp-draw .5s .45s ease-out both}
+.fp-ring{left:50%;top:50%;width:104px;height:104px;margin:-52px 0 0 -52px;border-radius:999px;border:3px solid var(--blue);animation:fp-ring 1.8s .6s ease-out infinite}
+.fp-bit{animation:fp-burst .9s .3s cubic-bezier(.15,.8,.3,1) both,fp-float 2.4s 1.2s ease-in-out infinite}
+.fp-badge{font-size:12px;font-weight:700;color:#fff;background:#C2500F;border-radius:999px;padding:3px 8px;animation:fp-badge .6s 1s cubic-bezier(.2,.9,.3,1.3) both}
+.fp-flame{width:44px;height:44px;border-radius:14px;background:#FFE9DA;display:flex;align-items:center;justify-content:center;flex-shrink:0;animation:fp-flame 1.2s 1.2s ease-in-out infinite}
+</style>
+<style>
+.seg{height:44px;flex-shrink:0;background:#fff;border-radius:14px;padding:4px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.seg button{border:0;border-radius:10px;background:transparent;color:var(--sub);font-size:15px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.pc{position:relative;padding:18px 20px;gap:12px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:44px;padding:0;border:0;background:transparent;text-align:left}
+.pick b{font-size:20px;line-height:1.15}
+.pick i{width:36px;height:36px;flex-shrink:0;border-radius:10px;background:var(--soft);display:flex;align-items:center;justify-content:center}
+.menu{position:absolute;left:-8px;right:-8px;top:68px;z-index:5;background:#fff;border-radius:16px;padding:6px;box-shadow:0 12px 32px rgba(18,38,63,.22);display:flex;flex-direction:column;gap:2px}
+.menu button{height:46px;border:0;border-radius:10px;background:transparent;padding:0 12px;display:flex;align-items:center;justify-content:space-between;font-size:15px;font-weight:600;text-align:left}
+.menu button[aria-checked=true]{background:var(--soft);color:var(--blue)}
+.menu small{font-size:12px;font-weight:600;color:var(--mute)}
+.rg{display:flex;gap:6px}
+.rg button{height:44px;flex:1;padding:0;border:2px solid #D5E1EE;border-radius:12px;background:#fff;color:var(--sub);font-size:15px;font-weight:600}
+.rg button[aria-pressed=true]{background:var(--soft);border-color:var(--blue);color:var(--blue)}
+.per{height:34px;background:var(--pale);border-radius:10px;padding:2px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.per button{border:0;border-radius:8px;background:transparent;color:var(--sub);font-size:13px;font-weight:600}
+.per button[aria-pressed=true]{background:#fff;color:var(--blue);box-shadow:0 1px 3px rgba(18,38,63,.15)}
+.per button:disabled{color:#9AA9BB;cursor:default;background:transparent;box-shadow:none}
+.chart{display:flex;gap:8px}
+.yax{width:30px;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-end;font-size:11px;color:var(--mute)}
+.chart svg{flex:1;width:100%;height:auto}
+.xax{display:flex;justify-content:space-between;padding-left:38px;font-size:11px;color:var(--mute)}
+.empty{height:150px;border-radius:14px;background:var(--pale);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:0 24px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles div{background:var(--pale);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:2px}
+.tiles span{font-size:11px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--sub)}
+.tiles b{font-size:16px;white-space:nowrap}
+</style>
+<div id="app"><div class="scr"><div class="top"><div class="logo"><b class="gt">Fit<span style="color:var(--blue)">Pro</span></b></div></div></div></div>
+<script>
+{
+const SETS = {"Push": [{"name": "Incline Barbell Press", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person on an incline bench pressing a barbell up over the chest\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<line x1=\"128\" y1=\"88\" x2=\"118\" y2=\"146\" stroke=\"#6B819C\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<rect x=\"166\" y=\"112\" width=\"8\" height=\"34\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"208\" y=\"112\" width=\"8\" height=\"34\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<line x1=\"98\" y1=\"56\" x2=\"158\" y2=\"106\" stroke=\"#6B819C\" stroke-width=\"13\" stroke-linecap=\"round\"><\/line>\n<line x1=\"158\" y1=\"106\" x2=\"222\" y2=\"106\" stroke=\"#6B819C\" stroke-width=\"13\" stroke-linecap=\"round\"><\/line>\n<line x1=\"112\" y1=\"58\" x2=\"166\" y2=\"96\" stroke=\"#1F4E8C\" stroke-width=\"20\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"166,96 222,84 234,144\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"230\" y1=\"145\" x2=\"250\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"98\" cy=\"42\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<line x1=\"124\" y1=\"64\" x2=\"128\" y2=\"28\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"128\" cy=\"24\" r=\"21\" fill=\"#12263F\"><\/circle><circle cx=\"128\" cy=\"24\" r=\"13\" fill=\"none\" stroke=\"#3E5878\" stroke-width=\"2\"><\/circle><circle cx=\"128\" cy=\"24\" r=\"4\" fill=\"#B3C8DE\"><\/circle>\n<line x1=\"186\" y1=\"20\" x2=\"186\" y2=\"64\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"179,27 186,18 193,27\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"179,57 186,66 193,57\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Lower the bar to your upper chest, then press up.", "wl": "Total with bar", "unit": "total with bar", "start": "9\u201312", "sample": {"7\u20138": [95, 100, 100, 105, 110, 115], "9\u201312": [75, 80, 80, 85, 90, 95], "13+": [65, 65, 70, 70, 75, 75]}, "extra": [], "metric": null, "sets": [{"k": "PushIncBar4", "note": "Start light, 12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "PushIncBar1", "note": "Add 10 to 15 pounds in total, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "PushIncBar2", "note": "Add 10 to 15 pounds in total, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PushIncBar5", "note": "Keep the same weight, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PushIncBar3", "note": "Add 10 to 15 pounds in total, 6\u20138 reps", "hint": "6\u20138", "plan": [6, 8]}]}, {"name": "Barbell Bench Press", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person lying on a flat bench pressing a barbell up from the chest\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<rect x=\"84\" y=\"112\" width=\"8\" height=\"34\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"190\" y=\"112\" width=\"8\" height=\"34\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"62\" y=\"100\" width=\"150\" height=\"13\" rx=\"6.5\" fill=\"#6B819C\"><\/rect>\n<line x1=\"96\" y1=\"90\" x2=\"182\" y2=\"92\" stroke=\"#1F4E8C\" stroke-width=\"20\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"182,92 222,74 232,144\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"228\" y1=\"145\" x2=\"248\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"78\" cy=\"86\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<line x1=\"110\" y1=\"86\" x2=\"114\" y2=\"38\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"114\" cy=\"30\" r=\"24\" fill=\"#12263F\"><\/circle>\n<circle cx=\"114\" cy=\"30\" r=\"15\" fill=\"none\" stroke=\"#3E5878\" stroke-width=\"2\"><\/circle>\n<circle cx=\"114\" cy=\"30\" r=\"4\" fill=\"#B3C8DE\"><\/circle>\n<line x1=\"160\" y1=\"26\" x2=\"160\" y2=\"70\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"153,33 160,24 167,33\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"153,63 160,72 167,63\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Lower the bar to your chest, then press it up.", "wl": "Total with bar", "unit": "total with bar", "start": "9\u201312", "sample": {"4\u20136": [135, 140, 145, 145, 150, 155], "9\u201312": [115, 120, 120, 125, 130, 135], "13+": [95, 95, 100, 100, 105, 105]}, "extra": ["Workout3"], "metric": null, "sets": [{"k": "Workout", "note": "Start light, 12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "Workout2", "note": "Add 10 to 15 pounds in total, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "Workout4", "note": "Add 10 to 15 pounds in total, 4\u20136 reps", "hint": "4\u20136", "plan": [4, 6]}]}, {"name": "Dips", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person holding themselves up on parallel bars, lowering and pushing back up\"><line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line><rect x=\"102\" y=\"70\" width=\"8\" height=\"76\" rx=\"2\" fill=\"#6B819C\"><\/rect><rect x=\"198\" y=\"70\" width=\"8\" height=\"76\" rx=\"2\" fill=\"#6B819C\"><\/rect><polyline points=\"146,96 160,122 136,132\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><line x1=\"148\" y1=\"48\" x2=\"146\" y2=\"94\" stroke=\"#1F4E8C\" stroke-width=\"24\" stroke-linecap=\"round\"><\/line><circle cx=\"149\" cy=\"24\" r=\"13\" fill=\"#1F4E8C\"><\/circle><line x1=\"94\" y1=\"70\" x2=\"214\" y2=\"70\" stroke=\"#6B819C\" stroke-width=\"8\" stroke-linecap=\"round\"><\/line><line x1=\"154\" y1=\"50\" x2=\"156\" y2=\"70\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\"><\/line><circle cx=\"156\" cy=\"70\" r=\"5.5\" fill=\"#12263F\"><\/circle><line x1=\"240\" y1=\"28\" x2=\"240\" y2=\"92\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line><polyline points=\"233,35 240,26 247,35\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><polyline points=\"233,85 240,94 247,85\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><\/svg>", "cap": "Lower until elbows bend about 90\u00b0, then push up.", "wl": "Added weight", "unit": "bodyweight", "start": "9\u201312", "sample": {"reps": [8, 8, 9, 10, 10, 12]}, "extra": [], "metric": "reps", "sets": [{"k": "PushDip1", "note": "Bodyweight, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "PushDip2", "note": "Bodyweight, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PushDip3", "note": "Bodyweight, as many reps as you can", "hint": "max", "plan": [8, 12]}]}, {"name": "Seated Overhead Press", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person seated on an upright bench pressing two dumbbells overhead\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<rect x=\"138\" y=\"116\" width=\"8\" height=\"30\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"186\" y=\"116\" width=\"8\" height=\"30\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<line x1=\"128\" y1=\"110\" x2=\"124\" y2=\"44\" stroke=\"#6B819C\" stroke-width=\"13\" stroke-linecap=\"round\"><\/line>\n<line x1=\"128\" y1=\"110\" x2=\"202\" y2=\"110\" stroke=\"#6B819C\" stroke-width=\"13\" stroke-linecap=\"round\"><\/line>\n<line x1=\"144\" y1=\"100\" x2=\"142\" y2=\"62\" stroke=\"#1F4E8C\" stroke-width=\"20\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"146,100 204,98 210,144\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"206\" y1=\"145\" x2=\"226\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"142\" cy=\"42\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<line x1=\"154\" y1=\"66\" x2=\"168\" y2=\"22\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\"><\/line>\n<rect x=\"150\" y=\"10\" width=\"38\" height=\"12\" rx=\"4\" fill=\"#12263F\"><\/rect>\n<rect x=\"146\" y=\"6\" width=\"10\" height=\"20\" rx=\"3\" fill=\"#12263F\"><\/rect>\n<rect x=\"182\" y=\"6\" width=\"10\" height=\"20\" rx=\"3\" fill=\"#12263F\"><\/rect>\n<line x1=\"222\" y1=\"16\" x2=\"222\" y2=\"60\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"215,23 222,14 229,23\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"215,53 222,62 229,53\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Press the weights overhead, then lower slowly.", "wl": "Each dumbbell", "unit": "each dumbbell", "start": "9\u201312", "sample": {"7\u20138": [35, 35, 40, 40, 45, 45], "9\u201312": [25, 25, 30, 30, 35, 35]}, "extra": ["Overhead4"], "metric": null, "sets": [{"k": "Overhead1", "note": "Start Light, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "Overhead2", "note": "Add 5\u201310 pounds to each dumbbell, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "Overhead3", "note": "Add 5\u201310 pounds to each dumbbell, 6\u20138 reps", "hint": "6\u20138", "plan": [6, 8]}]}, {"name": "Lateral Raises", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person standing and raising two dumbbells out to the sides at shoulder height\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"143,96 140,142\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<polyline points=\"157,96 160,142\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<line x1=\"128\" y1=\"145\" x2=\"142\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"158\" y1=\"145\" x2=\"172\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"150\" y1=\"50\" x2=\"150\" y2=\"94\" stroke=\"#1F4E8C\" stroke-width=\"26\" stroke-linecap=\"round\"><\/line>\n<line x1=\"138\" y1=\"48\" x2=\"96\" y2=\"50\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\"><\/line>\n<line x1=\"162\" y1=\"48\" x2=\"204\" y2=\"50\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"150\" cy=\"24\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<rect x=\"80\" y=\"40\" width=\"14\" height=\"20\" rx=\"3\" fill=\"#12263F\"><\/rect>\n<rect x=\"206\" y=\"40\" width=\"14\" height=\"20\" rx=\"3\" fill=\"#12263F\"><\/rect>\n<line x1=\"238\" y1=\"50\" x2=\"238\" y2=\"98\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"231,57 238,48 245,57\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"231,91 238,100 245,91\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"62\" y1=\"50\" x2=\"62\" y2=\"98\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"55,57 62,48 69,57\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"55,91 62,100 69,91\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Lift arms out to shoulder height, then lower.", "wl": "Each dumbbell", "unit": "each dumbbell", "start": "13+", "sample": {"13+": [10, 10, 12, 12, 15, 15]}, "extra": [], "metric": null, "sets": [{"k": "Lateral1", "note": "12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "Lateral2", "note": "12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "Lateral3", "note": "12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}]}, {"name": "Tricep Rope Pushdown", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person standing at a cable machine pushing a rope handle down with elbows at their sides\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<rect x=\"214\" y=\"8\" width=\"14\" height=\"138\" rx=\"3\" fill=\"#6B819C\"><\/rect>\n<circle cx=\"208\" cy=\"20\" r=\"8\" fill=\"#12263F\"><\/circle>\n<line x1=\"206\" y1=\"26\" x2=\"178\" y2=\"98\" stroke=\"#3E5878\" stroke-width=\"2.5\"><\/line>\n<polyline points=\"138,96 132,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<polyline points=\"146,96 154,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<line x1=\"124\" y1=\"145\" x2=\"138\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"150\" y1=\"145\" x2=\"166\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"144\" y1=\"50\" x2=\"142\" y2=\"94\" stroke=\"#1F4E8C\" stroke-width=\"24\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"146\" cy=\"28\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"150,54 154,84 176,100\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"178\" y1=\"98\" x2=\"172\" y2=\"110\" stroke=\"#12263F\" stroke-width=\"5\" stroke-linecap=\"round\"><\/line>\n<line x1=\"178\" y1=\"98\" x2=\"184\" y2=\"110\" stroke=\"#12263F\" stroke-width=\"5\" stroke-linecap=\"round\"><\/line>\n<line x1=\"96\" y1=\"66\" x2=\"96\" y2=\"114\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"89,73 96,64 103,73\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"89,107 96,116 103,107\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Keep elbows tucked and push the rope down.", "wl": "Stack weight", "unit": "stack", "start": "9\u201312", "sample": {"9\u201312": [40, 40, 45, 45, 50, 50]}, "extra": [], "metric": null, "sets": [{"k": "Tricep1", "note": "10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "Tricep2", "note": "10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "Tricep3", "note": "10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}]}], "Pull": [{"name": "Close Grip Lat Pulldown", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person seated at a pulldown machine pulling the bar down with hands close together\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<line x1=\"150\" y1=\"6\" x2=\"150\" y2=\"32\" stroke=\"#3E5878\" stroke-width=\"2.5\"><\/line>\n<circle cx=\"150\" cy=\"8\" r=\"6\" fill=\"#12263F\"><\/circle>\n<rect x=\"146\" y=\"124\" width=\"8\" height=\"22\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"112\" y=\"116\" width=\"76\" height=\"11\" rx=\"5\" fill=\"#6B819C\"><\/rect>\n<polyline points=\"138,120 132,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<polyline points=\"162,120 168,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<line x1=\"120\" y1=\"145\" x2=\"134\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"166\" y1=\"145\" x2=\"180\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"150\" y1=\"80\" x2=\"150\" y2=\"112\" stroke=\"#1F4E8C\" stroke-width=\"28\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"150\" cy=\"56\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"138,76 120,58 136,34\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"162,76 180,58 164,34\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"78\" y1=\"34\" x2=\"222\" y2=\"34\" stroke=\"#12263F\" stroke-width=\"6\" stroke-linecap=\"round\"><\/line>\n<line x1=\"254\" y1=\"34\" x2=\"254\" y2=\"82\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"247,41 254,32 261,41\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"247,75 254,84 261,75\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Pull the bar to your chest, then let it rise.", "wl": "Stack weight", "unit": "stack", "start": "9\u201312", "sample": {"4\u20136": [110, 115, 115, 120, 125, 130], "9\u201312": [90, 95, 95, 100, 105, 105], "13+": [70, 70, 75, 75, 80, 80]}, "extra": [], "metric": null, "sets": [{"k": "PullLat1", "note": "Start light, 12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "PullLat5", "note": "Add 10 to 15 pounds on the stack, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "PullLat2", "note": "Add 10 to 15 pounds on the stack, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PullLat3", "note": "Keep the same weight, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PullLat4", "note": "Add 10 to 15 pounds on the stack, 4\u20136 reps", "hint": "4\u20136", "plan": [4, 6]}]}, {"name": "T-Bar Row", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person bent over pulling a T-bar handle toward the chest\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<line x1=\"36\" y1=\"144\" x2=\"214\" y2=\"106\" stroke=\"#3E5878\" stroke-width=\"5\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"36\" cy=\"144\" r=\"5\" fill=\"#12263F\"><\/circle>\n<polyline points=\"132,84 148,112 142,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"134\" y1=\"145\" x2=\"154\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"134\" y1=\"84\" x2=\"184\" y2=\"58\" stroke=\"#1F4E8C\" stroke-width=\"22\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"202\" cy=\"48\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"182,62 170,86 190,104\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"190\" y1=\"96\" x2=\"190\" y2=\"114\" stroke=\"#12263F\" stroke-width=\"6\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"222\" cy=\"104\" r=\"19\" fill=\"#12263F\"><\/circle>\n<circle cx=\"222\" cy=\"104\" r=\"11\" fill=\"none\" stroke=\"#3E5878\" stroke-width=\"2\"><\/circle>\n<line x1=\"262\" y1=\"70\" x2=\"262\" y2=\"118\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"255,77 262,68 269,77\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"255,111 262,120 269,111\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Pull the handle to your chest, then lower.", "wl": "Total with bar", "unit": "total with bar", "start": "9\u201312", "sample": {"7\u20138": [90, 95, 95, 100, 105, 110], "9\u201312": [70, 75, 75, 80, 85, 90]}, "extra": [], "metric": null, "sets": [{"k": "PullTbar4", "note": "Start Light, 12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "PullTbar1", "note": "Add 5\u201310 pounds in total, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "PullTbar2", "note": "Add 5\u201310 pounds in total, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PullTbar5", "note": "Keep the same weight, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PullTbar3", "note": "Add 5\u201310 pounds in total, 6\u20138 reps", "hint": "6\u20138", "plan": [6, 8]}]}, {"name": "Wide Grip Lat Pulldown", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person seated at a pulldown machine pulling the bar down with hands wide apart\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<line x1=\"150\" y1=\"6\" x2=\"150\" y2=\"32\" stroke=\"#3E5878\" stroke-width=\"2.5\"><\/line>\n<circle cx=\"150\" cy=\"8\" r=\"6\" fill=\"#12263F\"><\/circle>\n<rect x=\"146\" y=\"124\" width=\"8\" height=\"22\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"112\" y=\"116\" width=\"76\" height=\"11\" rx=\"5\" fill=\"#6B819C\"><\/rect>\n<polyline points=\"138,120 132,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<polyline points=\"162,120 168,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<line x1=\"120\" y1=\"145\" x2=\"134\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"166\" y1=\"145\" x2=\"180\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"150\" y1=\"80\" x2=\"150\" y2=\"112\" stroke=\"#1F4E8C\" stroke-width=\"28\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"150\" cy=\"56\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"138,76 102,62 94,34\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"162,76 198,62 206,34\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"78\" y1=\"34\" x2=\"222\" y2=\"34\" stroke=\"#12263F\" stroke-width=\"6\" stroke-linecap=\"round\"><\/line>\n<line x1=\"254\" y1=\"34\" x2=\"254\" y2=\"82\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"247,41 254,32 261,41\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"247,75 254,84 261,75\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Pull the bar to your chest, then let it rise.", "wl": "Stack weight", "unit": "stack", "start": "9\u201312", "sample": {"9\u201312": [80, 85, 85, 90, 95, 95]}, "extra": [], "metric": null, "sets": [{"k": "PullWide1", "note": "Start Light, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "PullWide2", "note": "Add 5\u201310 pounds on the stack, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PullWide3", "note": "Keep the same weight, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}]}, {"name": "Single Arm Kettlebell Row", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person with one knee and hand on a bench rowing a kettlebell up with the other arm\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<rect x=\"134\" y=\"114\" width=\"8\" height=\"32\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"220\" y=\"114\" width=\"8\" height=\"32\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"118\" y=\"104\" width=\"122\" height=\"11\" rx=\"5.5\" fill=\"#6B819C\"><\/rect>\n<polyline points=\"116,76 104,112 100,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"90\" y1=\"145\" x2=\"106\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"124,78 150,98 126,98\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"11\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"198\" y1=\"70\" x2=\"206\" y2=\"100\" stroke=\"#1F4E8C\" stroke-width=\"9\" stroke-linecap=\"round\"><\/line>\n<line x1=\"120\" y1=\"74\" x2=\"192\" y2=\"66\" stroke=\"#1F4E8C\" stroke-width=\"22\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"212\" cy=\"58\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"182,68 156,44 160,78\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<path d=\"M152,84 Q160,70 168,84\" fill=\"none\" stroke=\"#12263F\" stroke-width=\"4\" stroke-linecap=\"round\"><\/path>\n<circle cx=\"160\" cy=\"90\" r=\"9\" fill=\"#12263F\"><\/circle>\n<line x1=\"262\" y1=\"44\" x2=\"262\" y2=\"92\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"255,51 262,42 269,51\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"255,85 262,94 269,85\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Pull the kettlebell to your hip, then lower.", "wl": "Kettlebell", "unit": "kettlebell", "start": "9\u201312", "sample": {"7\u20138": [45, 45, 50, 50, 55, 55], "9\u201312": [35, 35, 40, 40, 45, 45]}, "extra": [], "metric": null, "sets": [{"k": "PullKB1", "note": "Start Light, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "PullKB2", "note": "Use a kettlebell 5\u201310 pounds heavier, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "PullKB3", "note": "Use a kettlebell 5\u201310 pounds heavier, 6\u20138 reps", "hint": "6\u20138", "plan": [6, 8]}]}, {"name": "Dumbbell Bicep Curl", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person standing and curling a dumbbell up with the elbow at their side\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"142,96 138,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<polyline points=\"150,96 156,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<line x1=\"128\" y1=\"145\" x2=\"142\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"152\" y1=\"145\" x2=\"168\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"146\" y1=\"48\" x2=\"146\" y2=\"94\" stroke=\"#1F4E8C\" stroke-width=\"24\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"146\" cy=\"26\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"150,52 154,86 180,62\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<circle cx=\"184\" cy=\"58\" r=\"10\" fill=\"#12263F\"><\/circle>\n<circle cx=\"184\" cy=\"58\" r=\"5\" fill=\"none\" stroke=\"#3E5878\" stroke-width=\"2\"><\/circle>\n<line x1=\"226\" y1=\"44\" x2=\"226\" y2=\"96\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"219,51 226,42 233,51\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"219,89 226,98 233,89\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Curl up with elbows tucked, then lower.", "wl": "Each dumbbell", "unit": "each dumbbell", "start": "9\u201312", "sample": {"9\u201312": [20, 20, 25, 25, 25, 30]}, "extra": ["PullCurl3"], "metric": null, "sets": [{"k": "PullCurl1", "note": "10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "PullCurl2", "note": "10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}]}, {"name": "EZ Bar Curl", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person standing, facing forward, curling a bent EZ curl bar up with both hands\"><line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line><line x1=\"142\" y1=\"100\" x2=\"138\" y2=\"143\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/line><line x1=\"158\" y1=\"100\" x2=\"162\" y2=\"143\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/line><line x1=\"126\" y1=\"145\" x2=\"140\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line><line x1=\"160\" y1=\"145\" x2=\"174\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line><line x1=\"150\" y1=\"50\" x2=\"150\" y2=\"96\" stroke=\"#1F4E8C\" stroke-width=\"30\" stroke-linecap=\"round\"><\/line><circle cx=\"150\" cy=\"24\" r=\"13\" fill=\"#1F4E8C\"><\/circle><polyline points=\"134,52 128,92 136,72\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><polyline points=\"166,52 172,92 164,72\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><polyline points=\"110,72 124,72 131,66 140,76 150,66 160,76 169,66 176,72 190,72\" fill=\"none\" stroke=\"#12263F\" stroke-width=\"5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><rect x=\"100\" y=\"61\" width=\"10\" height=\"22\" rx=\"3\" fill=\"#12263F\"><\/rect><rect x=\"190\" y=\"61\" width=\"10\" height=\"22\" rx=\"3\" fill=\"#12263F\"><\/rect><line x1=\"236\" y1=\"50\" x2=\"236\" y2=\"104\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line><polyline points=\"229,57 236,48 243,57\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><polyline points=\"229,97 236,106 243,97\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline><\/svg>", "cap": "Curl the bar up with elbows tucked, then lower.", "wl": "Total with bar", "unit": "total with bar", "start": "13+", "sample": {"13+": [15, 15, 15, 20, 20, 20]}, "extra": [], "metric": null, "sets": [{"k": "PullEZ1", "note": "15 pounds in total, as many reps as you can", "hint": "max", "plan": [15, 20]}]}, {"name": "Hammer Curls", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person standing and curling a dumbbell up with the palm facing in, like holding a hammer\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"142,96 138,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<polyline points=\"150,96 156,143\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\"><\/polyline>\n<line x1=\"128\" y1=\"145\" x2=\"142\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"152\" y1=\"145\" x2=\"168\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"146\" y1=\"48\" x2=\"146\" y2=\"94\" stroke=\"#1F4E8C\" stroke-width=\"24\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"146\" cy=\"26\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"150,52 154,86 180,62\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"183\" y1=\"44\" x2=\"183\" y2=\"80\" stroke=\"#12263F\" stroke-width=\"5\" stroke-linecap=\"round\"><\/line><rect x=\"175\" y=\"38\" width=\"16\" height=\"11\" rx=\"3\" fill=\"#12263F\"><\/rect><rect x=\"175\" y=\"75\" width=\"16\" height=\"11\" rx=\"3\" fill=\"#12263F\"><\/rect>\n<line x1=\"226\" y1=\"44\" x2=\"226\" y2=\"96\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"219,51 226,42 233,51\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"219,89 226,98 233,89\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Palms face in. Curl up, then lower slowly.", "wl": "Each dumbbell", "unit": "each dumbbell", "start": "13+", "sample": {"9\u201312": [20, 20, 25, 25, 25, 30], "13+": [15, 15, 20, 20, 20, 25]}, "extra": [], "metric": null, "sets": [{"k": "PullHammer1", "note": "As many reps as you can", "hint": "max", "plan": [10, 15]}]}], "Legs": [{"name": "Barbell Back Squat", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person in a squat with a barbell across the upper back\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"144\" cy=\"64\" r=\"18\" fill=\"#12263F\"><\/circle>\n<circle cx=\"144\" cy=\"64\" r=\"10\" fill=\"none\" stroke=\"#3E5878\" stroke-width=\"2\"><\/circle>\n<polyline points=\"130,104 174,110 164,142\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"158\" y1=\"145\" x2=\"180\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"132\" y1=\"102\" x2=\"156\" y2=\"68\" stroke=\"#1F4E8C\" stroke-width=\"22\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"176\" cy=\"46\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"160,72 176,86 152,66\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"232\" y1=\"46\" x2=\"232\" y2=\"110\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"225,53 232,44 239,53\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"225,103 232,112 239,103\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Sit back and down, then drive up.", "wl": "Total with bar", "unit": "total with bar", "start": "9\u201312", "sample": {"7\u20138": [155, 160, 165, 165, 175, 185], "9\u201312": [135, 135, 145, 145, 155, 160], "13+": [95, 95, 105, 105, 115, 115]}, "extra": [], "metric": null, "sets": [{"k": "LegSquat1", "note": "Start light, 12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "LegSquat2", "note": "Add 10 to 15 pounds in total, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "LegSquat3", "note": "Add 10 to 15 pounds in total, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}, {"k": "LegSquat4", "note": "Add 10 to 15 pounds in total, 6\u20138 reps", "hint": "6\u20138", "plan": [6, 8]}, {"k": "LegSquat5", "note": "Add 10 to 15 pounds in total, 4\u20136 reps", "hint": "4\u20136", "plan": [4, 6]}]}, {"name": "Split Squat", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person in a split squat with one foot forward and the back knee lowered, holding dumbbells\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"150,92 122,128 102,140\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"94\" y1=\"145\" x2=\"108\" y2=\"141\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"150,92 186,98 182,142\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"176\" y1=\"145\" x2=\"198\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"150\" y1=\"54\" x2=\"150\" y2=\"90\" stroke=\"#1F4E8C\" stroke-width=\"24\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"150\" cy=\"32\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"154,58 158,94\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<circle cx=\"158\" cy=\"102\" r=\"8\" fill=\"#12263F\"><\/circle>\n<line x1=\"236\" y1=\"40\" x2=\"236\" y2=\"100\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"229,47 236,38 243,47\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"229,93 236,102 243,93\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Lower your back knee, then push up.", "wl": "Each dumbbell", "unit": "each dumbbell", "start": "9\u201312", "sample": {"9\u201312": [20, 20, 25, 25, 30, 30], "13+": [10, 10, 15, 15, 15, 20]}, "extra": [], "metric": null, "sets": [{"k": "LegSplit1", "note": "Start Light, 12\u201315 reps per leg", "hint": "12\u201315", "plan": [12, 15]}, {"k": "LegSplit2", "note": "Add 5\u201310 pounds to each dumbbell, 10\u201312 reps per leg", "hint": "10\u201312", "plan": [10, 12]}, {"k": "LegSplit3", "note": "Add 5\u201310 pounds to each dumbbell, 8\u201310 reps per leg", "hint": "8\u201310", "plan": [8, 10]}]}, {"name": "Hip Thrust", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person with upper back on a bench driving the hips up under a barbell\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<rect x=\"60\" y=\"104\" width=\"8\" height=\"42\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"104\" y=\"104\" width=\"8\" height=\"42\" rx=\"2\" fill=\"#6B819C\"><\/rect>\n<rect x=\"50\" y=\"94\" width=\"72\" height=\"12\" rx=\"6\" fill=\"#6B819C\"><\/rect>\n<polyline points=\"178,86 216,92 214,142\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"208\" y1=\"145\" x2=\"230\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"114\" y1=\"86\" x2=\"178\" y2=\"84\" stroke=\"#1F4E8C\" stroke-width=\"22\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"98\" cy=\"78\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<circle cx=\"176\" cy=\"64\" r=\"18\" fill=\"#12263F\"><\/circle>\n<circle cx=\"176\" cy=\"64\" r=\"10\" fill=\"none\" stroke=\"#3E5878\" stroke-width=\"2\"><\/circle>\n<polyline points=\"122,84 148,70 166,66\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"256\" y1=\"50\" x2=\"256\" y2=\"104\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"249,57 256,48 263,57\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"249,97 256,106 263,97\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Drive your hips up, squeeze, then lower.", "wl": "Total with bar", "unit": "total with bar", "start": "9\u201312", "sample": {"9\u201312": [135, 145, 145, 155, 165, 175], "13+": [95, 105, 105, 115, 115, 125]}, "extra": [], "metric": null, "sets": [{"k": "LegHip1", "note": "Start Light, 12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "LegHip2", "note": "Add 10 to 15 pounds in total, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "LegHip3", "note": "Add 10 to 15 pounds in total, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}]}, {"name": "Dumbbell RDL", "svg": "<svg width=\"300\" height=\"160\" viewBox=\"0 0 300 160\" role=\"img\" aria-label=\"Person hinging forward at the hips with dumbbells hanging near the shins\">\n<line x1=\"20\" y1=\"146\" x2=\"280\" y2=\"146\" stroke=\"#B3C8DE\" stroke-width=\"3\" stroke-linecap=\"round\"><\/line>\n<polyline points=\"142,80 158,112 152,142\" fill=\"none\" stroke=\"#1F4E8C\" stroke-width=\"12\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<line x1=\"146\" y1=\"145\" x2=\"168\" y2=\"145\" stroke=\"#12263F\" stroke-width=\"7\" stroke-linecap=\"round\"><\/line>\n<line x1=\"142\" y1=\"80\" x2=\"194\" y2=\"68\" stroke=\"#1F4E8C\" stroke-width=\"22\" stroke-linecap=\"round\"><\/line>\n<circle cx=\"214\" cy=\"62\" r=\"13\" fill=\"#1F4E8C\"><\/circle>\n<polyline points=\"190,72 184,112\" fill=\"none\" stroke=\"#4D7AB8\" stroke-width=\"9\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<circle cx=\"184\" cy=\"120\" r=\"8\" fill=\"#12263F\"><\/circle>\n<line x1=\"256\" y1=\"58\" x2=\"256\" y2=\"116\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-dasharray=\"4 4\"><\/line>\n<polyline points=\"249,65 256,56 263,65\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<polyline points=\"249,109 256,118 263,109\" fill=\"none\" stroke=\"#F0711E\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><\/polyline>\n<\/svg>", "cap": "Hinge at the hips, then stand tall.", "wl": "Each dumbbell", "unit": "each dumbbell", "start": "9\u201312", "sample": {"9\u201312": [35, 35, 40, 40, 45, 45], "13+": [25, 25, 30, 30, 30, 35]}, "extra": [], "metric": null, "sets": [{"k": "LegRdl1", "note": "Start Light, 12\u201315 reps", "hint": "12\u201315", "plan": [12, 15]}, {"k": "LegRdl2", "note": "Add 5\u201310 pounds to each dumbbell, 10\u201312 reps", "hint": "10\u201312", "plan": [10, 12]}, {"k": "LegRdl3", "note": "Add 5\u201310 pounds to each dumbbell, 8\u201310 reps", "hint": "8\u201310", "plan": [8, 10]}]}]};
+const META = {
+  Push: { title: 'Push Day', muscles: 'Chest · Shoulders · Triceps', mins: '~60' },
+  Pull: { title: 'Pull Day', muscles: 'Back · Biceps', mins: '~60' },
+  Legs: { title: 'Leg Day', muscles: 'Quads · Hamstrings · Glutes', mins: '~45' }
+};
+const ORDER = ['Push', 'Pull', 'Legs'];
+// flat index of every set: key -> {day, ei, si}
+const FLAT = {}, SEQ = {};
+ORDER.forEach((day) => {
+  SEQ[day] = [];
+  SETS[day].forEach((ex, ei) => {
+    ex.sets.forEach((s, si) => {
+      FLAT[s.k] = { day: day, ei: ei, si: si }; SEQ[day].push(s.k);
+    });
+  });
+});
+
+// ---------- storage (kept in this browser, synced to the account when available) ----------
+const mem = {};
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v == null ? (k in mem ? mem[k] : d) : JSON.parse(v); } catch (e) { return k in mem ? mem[k] : d; } };
+const lsSet = (k, v) => { mem[k] = v; try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const pad = (n) => String(n).padStart(2, '0');
+const todayKey = () => { const d = new Date(); return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); };
+const byDate = (a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0);
+const rawList = (k) => { const v = lsGet(k, []); return Array.isArray(v) ? v.filter((x) => x && x.date) : []; };
+const histOf = (k) => rawList('fitpro-hist:' + k).filter((x) => x.w || x.r);
+const doneList = () => rawList('fitpro-done').filter((x) => x.day).sort(byDate);
+
+function saveSet(k, change) {
+  const today = todayKey();
+  const cur = lsGet('fitpro-log:' + k, null);
+  const base = cur && cur.date === today ? cur : { open: false, w: '', r: '', date: today };
+  const next = Object.assign({}, base, change, { date: today });
+  lsSet('fitpro-log:' + k, next);
+  if (!('w' in change) && !('r' in change)) return next;
+  const w = parseFloat(next.w), r = parseInt(next.r, 10);
+  const hasW = isFinite(w) && w > 0, hasR = isFinite(r) && r > 0;
+  const hist = rawList('fitpro-hist:' + k).filter((x) => x.date !== today);
+  hist.push({ date: today, w: hasW ? w : null, r: hasR ? r : null, t: Date.now() });
+  hist.sort(byDate);
+  lsSet('fitpro-hist:' + k, hist);
+  push('h-' + k, hist);
+  return next;
+}
+function draftOf(k) {
+  const today = todayKey();
+  const cur = lsGet('fitpro-log:' + k, null);
+  if (cur && cur.date === today) return cur;
+  const h = histOf(k).filter((x) => x.date === today)[0];
+  return h ? { open: true, w: h.w ? String(h.w) : '', r: h.r ? String(h.r) : '', date: today } : { open: false, w: '', r: '', date: today };
+}
+function finishWorkout(day) {
+  const today = todayKey();
+  const done = rawList('fitpro-done').filter((x) => x.date !== today);
+  done.push({ date: today, day: day, t: Date.now() });
+  done.sort(byDate);
+  lsSet('fitpro-done', done);
+  lsSet('fitpro-start', null);
+  push('done', done);
+}
+
+// ---------- account sync ----------
+let col = null;
+const timers = {}, busy = {}, again = {};
+function push(name, list) {
+  if (!col) return;
+  clearTimeout(timers[name]);
+  timers[name] = setTimeout(() => write(name, list), 700);
+}
+async function write(name, list) {
+  if (busy[name]) { again[name] = list; return; }
+  busy[name] = true;
+  try { await col.doc(name).set({ list: list }); } catch (e) {}
+  busy[name] = false;
+  if (again[name]) { const l = again[name]; again[name] = null; write(name, l); }
+}
+function merge(a, b) {
+  const m = {};
+  a.concat(b).forEach((x) => { if (!x || !x.date) return; const o = m[x.date]; if (!o || (x.t || 0) > (o.t || 0)) m[x.date] = x; });
+  return Object.keys(m).sort().map((d) => m[d]);
+}
+let syncing = false;
+async function sync() {
+  if (syncing || !window.claude || !window.claude.use) return;
+  syncing = true;
+  try {
+    if (!col) {
+      const db = await window.claude.use('db'), user = await window.claude.use('user');
+      if (!db || !user) return;
+      const id = await user.id();
+      if (!id) return;
+      col = db.collection('data/users/' + id);
+    }
+    const snap = await col.get();
+    const remote = {};
+    snap.docs.forEach((d) => { const v = d.data(); if (v && Array.isArray(v.list)) remote[d.id] = v.list; });
+    let changed = false;
+    const keys = Object.keys(FLAT);
+    ORDER.forEach((d) => SETS[d].forEach((e) => e.extra.forEach((k) => keys.push(k))));
+    const names = ['done'].concat(keys.map((k) => 'h-' + k));
+    for (const n of names) {
+      const lk = n === 'done' ? 'fitpro-done' : 'fitpro-hist:' + n.slice(2);
+      const local = rawList(lk), rem = remote[n] || [];
+      const merged = merge(local, rem);
+      const js = JSON.stringify(merged);
+      if (js !== JSON.stringify(local)) { lsSet(lk, merged); changed = true; }
+      if (merged.length && js !== JSON.stringify(rem)) await write(n, merged);
+    }
+    if (changed) { const a = document.activeElement; if (!(a && a.tagName === 'INPUT')) render(); }
+  } catch (e) {
+  } finally { syncing = false; }
+}
+
+// ---------- rotation and streak ----------
+function fpState() {
+  const today = todayKey();
+  const done = doneList();
+  const last = done.length ? done[done.length - 1] : null;
+  const doneToday = !!(last && last.date === today);
+  const rot = last ? ORDER[(ORDER.indexOf(last.day) + 1) % 3] : 'Push';
+  const pick = lsGet('fitpro-pick', null);
+  const day = doneToday ? last.day : (pick && pick.date === today && ORDER.indexOf(pick.day) >= 0 ? pick.day : rot);
+  const dn = (iso) => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
+  const has = {};
+  done.forEach((x) => { has[dn(x.date)] = true; });
+  const t = dn(today);
+  let streak = 0, cur = has[t] ? t : t - 1;
+  while (has[cur]) { streak++; cur--; }
+  const monday = (n) => n - ((new Date(n * 86400000).getUTCDay() + 6) % 7);
+  const weekStart = monday(t);
+  const thisWeek = done.filter((x) => dn(x.date) >= weekStart).length;
+  const firstWeek = done.length ? monday(dn(done[0].date)) : weekStart;
+  return { today: today, doneToday: doneToday, day: day, rot: rot, streak: streak,
+    dayOfWeek: doneToday ? thisWeek : thisWeek + 1, weekNum: Math.floor((weekStart - firstWeek) / 7) + 1 };
+}
+
+// ---------- icons ----------
+const I = {
+  flame: (s, c) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="' + (c || '#F0711E') + '" aria-hidden="true"><path d="M12 2c.6 3.2-1.2 5-2.7 6.6C7.7 10.3 6 12.1 6 15a6 6 0 0 0 12 0c0-2.4-1.1-4.3-2.3-5.6-.2 1.6-1 2.8-2.2 3.3.4-3.6-.6-7.6-1.5-10.7Z"/></svg>',
+  check: (s, c, w) => '<svg width="' + s + '" height="' + s + '" viewBox="0 0 24 24" fill="none" stroke="' + c + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  arrow: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  left: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  x: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#12263F" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  clock: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F4E8C" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg>',
+  home: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>',
+  chart: (s) => '<svg width="' + (s || 20) + '" height="' + (s || 20) + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 16l4-5 3 3 5-7"/></svg>',
+  play: '<svg width="18" height="18" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M7 4.5v15l12-7.5-12-7.5Z"/></svg>',
+  chev: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6B819C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+};
+const topBar = (fp) => '<div class="top"><div class="pill streak" aria-label="' + fp.streak + ' day streak">' + I.flame(22) +
+  '<span class="gt" style="font-size:18px">' + fp.streak + '</span></div><div class="logo"><i>' +
+  '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>' +
+  '</i><b class="gt">Fit<span style="color:var(--blue)">Pro</span></b></div></div>';
+const tabs = (on) => '<nav class="tabs" aria-label="Main"><a href="#home"' + (on === 'home' ? ' aria-current="page"' : '') + '>' + I.home + 'Home</a>' +
+  '<a href="#progress"' + (on === 'progress' ? ' aria-current="page"' : '') + '>' + I.chart() + 'Progress</a></nav>';
+
+// ---------- home ----------
+const H = { menu: false };
+function dayMenu(fp) {
+  return '<div class="menu daym" role="menu" aria-label="Choose today’s workout"><span class="cap" style="padding:8px 12px 4px">Change today’s workout</span>' +
+    ORDER.map((d) => '<button type="button" role="menuitemradio" aria-checked="' + (d === fp.day) + '" data-day="' + d + '"><span style="display:flex;flex-direction:column;gap:1px"><span>' + META[d].title + '</span><small>' + META[d].muscles + '</small></span>' +
+      (d === fp.rot ? '<small class="tag">Up next</small>' : '') + '</button>').join('') +
+    '<span style="font-size:12px;color:var(--mute);padding:6px 12px 8px">Only changes today. After you finish, the rotation keeps going from the day you did.</span></div>';
+}
+function homeView() {
+  const fp = fpState(), m = META[fp.day], exs = SETS[fp.day];
+  const rows = exs.map((e, i) => '<button type="button" class="row" data-go="set-' + e.sets[0].k + '"' + (fp.doneToday ? ' disabled style="cursor:default"' : '') + '>' +
+    (fp.doneToday ? '<span class="num on" aria-label="Done">' + I.check(20, '#fff') + '</span>' : '<span class="num">' + (i + 1) + '</span>') +
+    '<b style="flex:1;font-size:16px;font-weight:600">' + e.name + '</b><span class="nw" style="font-size:13px;color:var(--mute)">' + e.sets.length + (e.sets.length === 1 ? ' set' : ' sets') + '</span>' +
+    (fp.doneToday ? '' : I.chev) + '</button>').join('');
+  return '<div class="scr" style="gap:18px">' + topBar(fp) +
+    '<div style="display:flex;flex-direction:column;gap:4px"><span class="cap">Current split</span><h1 class="gt" style="margin:0;font-size:26px">Push / Pull / Legs</h1>' +
+    '<span style="font-size:14px;color:var(--sub)">Week ' + fp.weekNum + ' · Day ' + fp.dayOfWeek + (fp.dayOfWeek <= 6 ? ' of 6' : '') + '</span></div>' +
+    '<div class="card" style="position:relative;padding:20px 20px 18px;gap:12px"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">' +
+    '<div style="display:flex;flex-direction:column;gap:4px"><span class="cap" style="color:var(--blue)">Today’s lift</span>' +
+    '<div style="display:flex;align-items:center;gap:10px"><h2 class="gt" style="margin:0;font-size:30px">' + m.title + '</h2>' +
+    (fp.doneToday ? '' : '<button type="button" class="swap" data-daymenu="1" aria-label="Change workout" aria-expanded="' + H.menu + '"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E8C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (H.menu ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6') + '"/></svg></button>') +
+    (fp.doneToday ? '<span aria-label="Done" style="width:28px;height:28px;border-radius:999px;background:var(--blue);display:flex;align-items:center;justify-content:center">' + I.check(16, '#fff') + '</span>' : '') +
+    '</div><span style="font-size:14px;color:var(--mute)">' + m.muscles + '</span></div>' + (H.menu && !fp.doneToday ? dayMenu(fp) : '') +
+    '<div style="background:var(--soft);border-radius:12px;padding:8px 12px;display:flex;flex-direction:column;align-items:center"><b class="gt" style="font-size:18px">' + m.mins + '</b><span style="font-size:11px;font-weight:500;color:var(--sub)">min</span></div></div>' +
+    '<div style="display:flex;flex-direction:column;flex:1">' + rows + '</div>' +
+    (fp.doneToday ? '<div role="status" class="big done">' + I.check(20, '#1F4E8C') + 'Workout complete!</div>'
+      : '<button type="button" class="big" data-go="set-' + SEQ[fp.day][0] + '">' + I.play + 'Start workout</button>') +
+    '</div>' + tabs('home') + '</div>';
+}
+
+// ---------- rest timer ----------
+const fmtT = (sec) => Math.floor(sec / 60) + ':' + pad(sec % 60);
+function restFor(k) { const p = SETS[FLAT[k].day][FLAT[k].ei].sets[FLAT[k].si].plan[0]; return p <= 6 ? 120 : p <= 10 ? 90 : 60; }
+function restNow(k) { const r = lsGet('fitpro-rest', null); return r && r.to === k && r.end > Date.now() - 1500 ? r : null; }
+let actx = null, beeped = null;
+function unlockAudio() {
+  try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) { actx = null; }
+}
+function beep() {
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+  if (!actx) return;
+  try {
+    [0, 0.25, 0.5].forEach((d, i) => {
+      const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime + d;
+      o.frequency.value = i === 2 ? 1320 : 880; o.connect(g); g.connect(actx.destination);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.3, t + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
+      o.start(t); o.stop(t + 0.2);
+    });
+  } catch (e) {}
+}
+function restHtml(k, r) {
+  const f = FLAT[k], ex = SETS[f.day][f.ei], set = ex.sets[f.si];
+  const left = Math.max(0, Math.ceil((r.end - Date.now()) / 1000));
+  const C = 2 * Math.PI * 92;
+  return '<div class="rest' + (left === 0 ? ' go' : '') + '" id="rest" role="timer" aria-label="Rest timer">' +
+    '<span class="cap">' + (left === 0 ? 'Rest is over' : 'Rest') + '</span>' +
+    '<div class="ring"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" stroke="#E6EFF8"/>' +
+    '<circle class="fg" id="rfg" cx="100" cy="100" r="92" stroke-dasharray="' + C.toFixed(1) + '" stroke-dashoffset="' + (C * (1 - left / r.total)).toFixed(1) + '"/></svg>' +
+    '<div><b class="gt" id="rleft">' + (left === 0 ? 'Go!' : fmtT(left)) + '</b><span style="font-size:13px;color:var(--mute)">of ' + fmtT(r.total) + '</span></div></div>' +
+    '<div style="display:flex;flex-direction:column;gap:4px"><span class="cap" style="color:var(--blue)">Up next</span><b style="font-size:18px">' + ex.name + ' · Set ' + (f.si + 1) + '</b>' +
+    '<span style="font-size:15px;color:var(--sub)">' + noteHtml(set.note) + '</span></div>' +
+    '<div class="rbtns"><button type="button" data-rest="-15" aria-label="15 seconds less">−15s</button><button type="button" data-rest="15" aria-label="15 seconds more">+15s</button>' +
+    '<button type="button" class="skip" data-rest="skip">' + (left === 0 ? 'Start set' : 'Skip rest') + '</button></div></div>';
+}
+function tickRest() {
+  const k = location.hash.slice(5), el = document.getElementById('rest');
+  if (!el || !FLAT[k]) return;
+  const r = lsGet('fitpro-rest', null);
+  if (!r || r.to !== k) { render(); return; }
+  const left = Math.max(0, Math.ceil((r.end - Date.now()) / 1000));
+  if (left === 0 && beeped !== r.end) {
+    beeped = r.end; beep(); render();
+    setTimeout(() => { const n = lsGet('fitpro-rest', null); if (n && n.end === r.end) { lsSet('fitpro-rest', null); render(); } }, 2500);
+    return;
+  }
+  const C = 2 * Math.PI * 92, fg = document.getElementById('rfg'), t = document.getElementById('rleft');
+  if (fg) fg.setAttribute('stroke-dashoffset', (C * (1 - left / r.total)).toFixed(1));
+  if (t && left > 0) t.textContent = fmtT(left);
+}
+
+// ---------- set screens ----------
+function noteHtml(n) { const i = n.lastIndexOf(', '); return i < 0 ? '<span class="nw">' + n + '</span>' : n.slice(0, i + 2) + '<span class="nw">' + n.slice(i + 2) + '</span>'; }
+function bars(day, filled) { const n = SETS[day].length + 1; let h = ''; for (let i = 0; i < n; i++) h += '<i' + (i < filled ? ' class="on"' : '') + '></i>'; return '<div class="bars" aria-hidden="true" style="grid-template-columns:repeat(' + n + ',minmax(0,1fr))">' + h + '</div>'; }
+function header(title, sub) {
+  return '<div class="hdr"><a class="pill round" href="#home" aria-label="End workout, back to home">' + I.x + '</a>' +
+    '<div style="display:flex;flex-direction:column;align-items:center;gap:2px"><span class="gt" style="font-size:18px">' + title + '</span><span style="font-size:13px;color:var(--sub)">' + sub + '</span></div>' +
+    '<div class="pill clock">' + I.clock + '<span id="clock">' + clockText() + '</span></div></div>';
+}
+function clockText() {
+  const s = lsGet('fitpro-start', null);
+  if (!s || s.date !== todayKey()) return '00:00';
+  const sec = Math.max(0, Math.floor((Date.now() - s.t) / 1000));
+  const h = Math.floor(sec / 3600), mm = Math.floor(sec / 60) % 60, ss = sec % 60;
+  return (h ? h + ':' + pad(mm) : pad(mm)) + ':' + pad(ss);
+}
+function setView(k) {
+  const f = FLAT[k], day = f.day, ex = SETS[day][f.ei], set = ex.sets[f.si], seq = SEQ[day], pos = seq.indexOf(k);
+  const st = lsGet('fitpro-start', null);
+  if (!st || st.date !== todayKey() || st.day !== day) lsSet('fitpro-start', { date: todayKey(), day: day, t: Date.now() });
+  const d = draftOf(k), filled = !!(d.w || d.r);
+  const prev = pos > 0 ? '#set-' + seq[pos - 1] : '#home';
+  const last = pos === seq.length - 1;
+  const rest = restNow(k);
+  const dots = ex.sets.map((s, i) => '<i' + (i === f.si ? ' class="on"' : '') + '>' + (i + 1) + '</i>').join('');
+  return '<div class="scr">' + header(META[day].title, 'Exercise ' + (f.ei + 1) + ' of ' + SETS[day].length) + bars(day, f.ei + 1) +
+    '<div class="card sc"><div style="display:flex;flex-direction:column;gap:8px"><div class="pic">' + ex.svg + '</div>' +
+    '<span style="font-size:13px;color:var(--mute)">' + ex.cap + '</span></div>' +
+    '<div class="ttl"><h1 class="gt">' + ex.name + '</h1><span style="font-size:20px;font-weight:600;color:var(--blue)">Set ' + (f.si + 1) + ' of ' + ex.sets.length + '</span></div>' +
+    '<div class="dots" aria-label="Set ' + (f.si + 1) + ' of ' + ex.sets.length + '">' + dots + '</div>' +
+    '<div class="note"><span class="cap">This set</span><b>' + noteHtml(set.note) + '</b></div>' +
+    '<div class="log' + (d.open ? '' : ' hid') + '" id="log">' +
+    '<label for="log-weight"><span>' + ex.wl + '</span><input id="log-weight" type="number" inputmode="decimal" min="0" placeholder="lbs" value="' + (d.w || '') + '"></label>' +
+    '<label for="log-reps"><span>Reps done</span><input id="log-reps" type="number" inputmode="numeric" min="0" placeholder="' + set.hint + '" value="' + (d.r || '') + '"></label></div>' +
+    (rest ? restHtml(k, rest) : '') + '</div>' +
+    (rest ? '' : '<a class="back" href="' + prev + '" aria-label="' + (pos > 0 ? 'Previous set' : 'Back to home') + '"><i>' + I.left + '</i></a>' +
+    (d.open
+      ? '<button type="button" class="next" data-next="' + k + '" aria-label="' + (last ? 'Finish workout' : 'Next set') + '">' + I.arrow + '</button><span class="nextl" id="nextl">' + (last ? 'Finish' : (filled ? 'Save &amp; next' : 'Skip')) + '</span>'
+      : '<button type="button" class="next" data-open="' + k + '" aria-label="Done with this set, log it">' + I.arrow + '</button>')) +
+    '</div>';
+}
+
+// ---------- workout complete ----------
+const BITS = [[58, 34, 10, 16, 3, '#F0711E', -24], [92, 132, 12, 12, 999, '#1F4E8C', 0], [34, 92, 14, 6, 3, '#4D7AB8', 18], [112, 22, 8, 8, 999, '#F5A623', 0], [222, 28, 10, 16, 3, '#4D7AB8', 30],
+  [252, 96, 14, 6, 3, '#F0711E', -12], [206, 140, 10, 10, 999, '#F5A623', 0], [186, 16, 8, 8, 999, '#1F4E8C', 0], [140, 158, 12, 6, 3, '#F0711E', 40], [66, 150, 8, 14, 3, '#F5A623', -40]];
+function doneView(day) {
+  const fp = fpState(), exs = SETS[day], n = SEQ[day].length;
+  const bits = BITS.map((b) => '<div class="fp-bit" style="left:calc(50% - 150px + ' + b[0] + 'px);top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px;border-radius:' + b[4] + 'px;background:' + b[5] + ';transform:rotate(' + b[6] + 'deg)"></div>').join('');
+  return '<div class="scr">' + header(META[day].title, 'All exercises done') + bars(day, exs.length + 1) +
+    '<div class="card sc"><div class="burst" aria-hidden="true"><div class="fp-ring"></div>' + bits +
+    '<div class="fp-check"><svg width="52" height="52" viewBox="0 0 52 52" fill="none"><path class="fp-tick" d="M14 27l8 8 17-18" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg></div></div>' +
+    '<span style="font-size:13px;color:var(--mute)">' + exs.length + ' exercises and ' + n + ' sets done. Nice work.</span>' +
+    '<h1 class="gt" style="margin:0;padding-right:56px;font-size:clamp(28px,9vw,38px);line-height:1.1">Workout Complete!</h1>' +
+    '<div class="note" style="flex-direction:row;align-items:center;gap:14px;margin-right:56px"><div class="fp-flame">' + I.flame(26) + '</div>' +
+    '<div style="display:flex;flex-direction:column;gap:2px"><span class="cap">Streak</span><div style="display:flex;align-items:center;gap:8px">' +
+    '<b class="nw" style="font-size:20px;font-weight:600">' + fp.streak + (fp.streak === 1 ? ' day' : ' days') + '</b><span class="fp-badge">+1</span></div></div></div></div>' +
+    '<a class="back" href="#set-' + SEQ[day][n - 1] + '" aria-label="Previous set"><i>' + I.left + '</i></a>' +
+    '<a class="next" href="#home" aria-label="Back to home">' + I.arrow + '</a></div>';
+}
+
+// ---------- progress ----------
+const BUCKETS = ['1–3', '4–6', '7–8', '9–12', '13+'];
+const WORDS = { '1–3': '1 to 3 reps', '4–6': '4 to 6 reps', '7–8': '7 or 8 reps', '9–12': '9 to 12 reps', '13+': '13 or more reps' };
+const PERIODS = [['1M', 30, 'month'], ['3M', 91, '3 months'], ['6M', 182, '6 months'], ['All', 0, '']];
+const bucketFor = (r) => r <= 3 ? '1–3' : r <= 6 ? '4–6' : r <= 8 ? '7–8' : r <= 12 ? '9–12' : '13+';
+const P = { split: null, ex: 0, range: null, period: '3M', menu: false };
+function progressView() {
+  const fp = fpState(), today = todayKey();
+  const split = P.split || fp.day, all = SETS[split];
+  const exIdx = Math.min(P.ex, all.length - 1), ex = all[exIdx];
+  const real = { reps: {} };
+  BUCKETS.forEach((b) => { real[b] = {}; });
+  const isReps = ex.metric === 'reps', U = isReps ? ' reps' : ' lbs';
+  const allSets = ex.sets.map((x) => ({ k: x.k, plan: x.plan })).concat(ex.extra.map((k) => ({ k: k, plan: [8, 10] })));
+  allSets.forEach((set) => histOf(set.k).forEach((e) => {
+    if (isReps) { if (e.r) real.reps[e.date] = Math.max(real.reps[e.date] || 0, e.r); return; }
+    if (!e.w) return;
+    const b = bucketFor(e.r ? e.r : Math.floor((set.plan[0] + set.plan[1]) / 2));
+    real[b][e.date] = Math.max(real[b][e.date] || 0, e.w);
+  }));
+  const counts = BUCKETS.map((b) => Object.keys(real[b]).length);
+  let auto = ex.start;
+  const most = Math.max.apply(null, counts);
+  if (most > 0 && Object.keys(real[ex.start]).length < most) auto = BUCKETS[counts.indexOf(most)];
+  const range = isReps ? 'reps' : (BUCKETS.indexOf(P.range) >= 0 ? P.range : auto);
+  const rw = isReps ? 'reps' : WORDS[range];
+  const byD = real[range], realDates = Object.keys(byD).sort(), sample = ex.sample[range] || null;
+  const pInfo = PERIODS.filter((p) => p[0] === P.period)[0];
+  const dayNum = (iso) => Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
+  const isoOf = (n) => new Date(n * 86400000).toISOString().slice(0, 10);
+  const todayN = dayNum(today);
+  const useReal = realDates.length >= 2 || (!sample && realDates.length > 0);
+  const inPeriod = useReal ? realDates.filter((d) => !pInfo[1] || dayNum(d) > todayN - pInfo[1]) : [];
+  const multiYear = inPeriod.length > 1 && inPeriod[0].slice(0, 4) !== inPeriod[inPeriod.length - 1].slice(0, 4);
+  const fmt = (iso) => iso === today ? 'Today' : (parseInt(iso.slice(5, 7), 10) + '/' + (multiYear ? iso.slice(2, 4) : parseInt(iso.slice(8, 10), 10)));
+  let vals = [], labels = [], isReal = [], xsDays = null;
+  if (useReal) { vals = inPeriod.map((d) => byD[d]); labels = inPeriod.map(fmt); isReal = inPeriod.map(() => true); xsDays = inPeriod.map(dayNum); }
+  else if (sample) {
+    vals = sample.slice(); labels = ['11/8', '11/15', '11/22', '11/29', '12/6', '12/13']; isReal = vals.map(() => false);
+    realDates.forEach((d) => { vals.push(byD[d]); labels.push(fmt(d)); isReal.push(true); });
+  }
+  const hasChart = vals.length > 0;
+  let chart, best = '—', change = '—', sessions = '0', foot;
+  if (!hasChart) {
+    chart = '<div class="empty"><b style="font-size:16px;font-weight:600">' + (useReal ? 'No sets in the last ' + pInfo[2] : 'No sets in this range yet') + '</b>' +
+      '<span style="font-size:13px;color:var(--mute)">' + (useReal ? 'Tap All to see older workouts.' : (isReps ? 'Type your reps on a set and it will show up here.' : 'Sets where you do ' + rw + ' will show up here.')) + '</span></div>';
+    foot = useReal ? 'Your older workouts are still saved.' : (isReps ? 'Log your reps to start this chart.' : 'Log a set with ' + rw + ' to start this chart.');
+  } else {
+    let ticks;
+    if (xsDays && xsDays.length > 1 && xsDays[xsDays.length - 1] > xsDays[0]) {
+      const d0 = xsDays[0], d1 = xsDays[xsDays.length - 1], n = Math.min(5, d1 - d0 + 1);
+      ticks = [];
+      for (let i = 0; i < n; i++) ticks.push(fmt(isoOf(Math.round(d0 + i * (d1 - d0) / (n - 1)))));
+    } else {
+      const every = Math.ceil(labels.length / 7);
+      ticks = labels.map((l, i) => (i % every === 0 || i === labels.length - 1) ? l : '');
+    }
+    const vmin = Math.min.apply(null, vals), vmax = Math.max.apply(null, vals);
+    const step = (vmax - vmin) < 25 ? 5 : 10;
+    let lo = Math.floor((vmin - step / 2) / step) * step, hi = Math.ceil((vmax + step / 2) / step) * step;
+    if (lo < 0) lo = 0;
+    if (hi === lo) hi = lo + step;
+    if (((hi - lo) / step) % 2 === 1) hi += step;
+    const T = 8, B = 122, L = 8, R = 264;
+    const span = xsDays && xsDays.length > 1 ? xsDays[xsDays.length - 1] - xsDays[0] : 0;
+    const xs = vals.map((v, i) => vals.length === 1 ? (L + R) / 2 : (span > 0 ? L + (xsDays[i] - xsDays[0]) / span * (R - L) : L + i * (R - L) / (vals.length - 1)));
+    const dotR = vals.length > 40 ? 2.5 : (vals.length > 20 ? 3.5 : 5);
+    const ys = vals.map((v) => B - (v - lo) / (hi - lo) * (B - T));
+    const f = (n) => Math.round(n * 10) / 10;
+    const line = xs.map((x, i) => (i ? 'L' : 'M') + f(x) + ' ' + f(ys[i])).join(' ');
+    const area = vals.length > 1 ? line + ' L' + f(xs[xs.length - 1]) + ' ' + B + ' L' + f(xs[0]) + ' ' + B + ' Z' : '';
+    const dot = (x, y, r) => 'M' + f(x - r) + ' ' + f(y) + ' a' + r + ' ' + r + ' 0 1 0 ' + (2 * r) + ' 0 a' + r + ' ' + r + ' 0 1 0 ' + (-2 * r) + ' 0';
+    const lastI = vals.length - 1, diff = vals[lastI] - vals[0];
+    chart = '<div class="chart"><div class="yax" aria-hidden="true"><span>' + hi + '</span><span>' + (hi + lo) / 2 + '</span><span>' + lo + '</span></div>' +
+      '<svg viewBox="0 0 272 130" role="img" aria-label="' + ex.name + ', ' + rw + ': ' + vals[0] + U + ' on ' + labels[0] + ' to ' + vals[lastI] + U + ' on ' + labels[lastI] + '">' +
+      '<line x1="0" y1="8" x2="272" y2="8" stroke="#E4ECF4"/><line x1="0" y1="65" x2="272" y2="65" stroke="#E4ECF4"/><line x1="0" y1="122" x2="272" y2="122" stroke="#E4ECF4"/>' +
+      '<path d="' + area + '" fill="#E6EFF8"/><path d="' + (vals.length > 1 ? line : '') + '" fill="none" stroke="#1F4E8C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '<path d="' + xs.map((x, i) => isReal[i] ? '' : dot(x, ys[i], 4)).join(' ') + '" fill="#1F4E8C"/>' +
+      '<path d="' + xs.map((x, i) => isReal[i] ? dot(x, ys[i], dotR) : '').join(' ') + '" fill="#F0711E" stroke="#fff" stroke-width="2"/></svg></div>' +
+      '<div class="xax" aria-hidden="true">' + ticks.map((l) => '<span>' + l + '</span>').join('') + '</div>';
+    best = Math.max.apply(null, vals) + U;
+    change = vals.length > 1 ? (diff >= 0 ? '+' : '') + diff + U : '—';
+    sessions = useReal ? String(inPeriod.length) : (realDates.length ? realDates.length + ' + sample' : 'Sample');
+    foot = useReal ? (P.period === 'All' ? 'All your workouts, one dot per day.' : 'Your workouts in the last ' + pInfo[2] + ', one dot per day.')
+      : (realDates.length ? 'Orange dot is yours. Log 1 more day to replace the sample.' : 'Sample data until you log 2 days in this range.');
+  }
+  const menu = P.menu ? '<div class="menu" role="menu" aria-label="' + split + ' exercises">' + all.map((e, i) => '<button type="button" role="menuitemradio" aria-checked="' + (i === exIdx) + '" data-ex="' + i + '"><span>' + e.name + '</span><small>' + e.sets.length + (e.sets.length === 1 ? ' set' : ' sets') + '</small></button>').join('') + '</div>' : '';
+  return '<div class="scr" style="gap:18px">' + topBar(fp) +
+    '<div style="display:flex;flex-direction:column;gap:4px"><h1 class="gt" style="margin:0;font-size:30px">Progress</h1><span style="font-size:14px;color:var(--sub)">See how each lift is moving over time.</span></div>' +
+    '<div class="seg" role="group" aria-label="Workout split">' + ORDER.map((s) => '<button type="button" aria-pressed="' + (s === split) + '" data-split="' + s + '">' + s + '</button>').join('') + '</div>' +
+    '<div class="card pc"><div style="position:relative;display:flex;flex-direction:column;gap:4px"><span class="cap" style="color:var(--blue)">' + split + ' · Exercise ' + (exIdx + 1) + ' of ' + all.length + '</span>' +
+    '<button type="button" class="pick" data-menu="1" aria-label="Choose exercise" aria-expanded="' + P.menu + '"><b class="gt">' + ex.name + '</b><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1F4E8C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + (P.menu ? 'M6 15l6-6 6 6' : 'M6 9l6 6 6-6') + '"/></svg></i></button>' + menu + '</div>' +
+    (isReps ? '' : '<div style="display:flex;flex-direction:column;gap:8px"><span class="cap">Reps done</span><div class="rg" role="group" aria-label="Reps done">' +
+    BUCKETS.map((b) => '<button type="button" aria-pressed="' + (b === range) + '" aria-label="' + WORDS[b] + '" data-range="' + b + '">' + b + '</button>').join('') + '</div></div>') +
+    '<div style="display:flex;flex-direction:column;gap:6px"><span class="cap">' + (isReps ? 'Best reps in a set · bodyweight' : 'Weight · ' + ex.unit + ' (lbs)') + '</span>' +
+    '<div class="per" role="group" aria-label="Time period">' + PERIODS.map((p) => '<button type="button" data-period="' + p[0] + '" aria-pressed="' + (useReal && p[0] === P.period) + '"' + (useReal ? '' : ' disabled') + '>' + p[0] + '</button>').join('') + '</div>' +
+    chart + '</div>' +
+    '<div class="tiles"><div><span>Best</span><b class="gt">' + best + '</b></div><div><span>Change</span><b class="gt">' + change + '</b></div><div><span>Sessions</span><b class="gt">' + sessions + '</b></div></div>' +
+    '<span style="font-size:12px;color:var(--mute)">' + foot + '</span></div>' + tabs('progress') + '</div>';
+}
+
+// ---------- router ----------
+const app = document.getElementById('app');
+let lastView = '';
+function render() {
+  const h = location.hash.slice(1);
+  let html, view = h;
+  if (h.indexOf('set-') === 0 && FLAT[h.slice(4)]) html = setView(h.slice(4));
+  else if (h.indexOf('done-') === 0 && SETS[h.slice(5)]) html = doneView(h.slice(5));
+  else if (h === 'progress') html = progressView();
+  else { html = homeView(); view = 'home'; }
+  app.innerHTML = html;
+  if (view !== lastView) window.scrollTo(0, 0);
+  lastView = view;
+}
+function go(hash) { if (location.hash === '#' + hash) render(); else location.hash = hash; }
+addEventListener('hashchange', render);
+app.addEventListener('click', (e) => {
+  const t = e.target.closest('button');
+  if (H.menu && (!t || !(t.dataset.day || t.dataset.daymenu))) { H.menu = false; render(); if (!t) return; }
+  if (!t || t.disabled) return;
+  const ds = t.dataset;
+  if (ds.go) { H.menu = false; go(ds.go); }
+  else if (ds.daymenu) { H.menu = !H.menu; render(); }
+  else if (ds.day) { lsSet('fitpro-pick', ds.day === fpState().rot ? null : { date: todayKey(), day: ds.day }); H.menu = false; render(); }
+  else if (ds.open) { saveSet(ds.open, { open: true }); render(); const w = document.getElementById('log-weight'); if (w) w.focus({ preventScroll: true }); }
+  else if (ds.next) {
+    const k = ds.next, f = FLAT[k], seq = SEQ[f.day], pos = seq.indexOf(k);
+    if (pos === seq.length - 1) { lsSet('fitpro-rest', null); finishWorkout(f.day); go('done-' + f.day); }
+    else { unlockAudio(); const to = seq[pos + 1], sec = restFor(to); lsSet('fitpro-rest', { to: to, end: Date.now() + sec * 1000, total: sec }); go('set-' + to); }
+  }
+  else if (ds.rest) {
+    const r = lsGet('fitpro-rest', null);
+    if (!r) { render(); return; }
+    unlockAudio();
+    if (ds.rest === 'skip') lsSet('fitpro-rest', null);
+    else {
+      const add = +ds.rest * 1000, left = Math.max(0, r.end - Date.now());
+      const nl = Math.max(5000, left + add);
+      lsSet('fitpro-rest', { to: r.to, end: Date.now() + nl, total: Math.max(r.total, Math.ceil(nl / 1000)) });
+    }
+    render();
+  }
+  else if (ds.split) { P.split = ds.split; P.ex = 0; P.range = null; P.menu = false; render(); }
+  else if (ds.menu) { P.menu = !P.menu; render(); }
+  else if (ds.ex) { P.ex = +ds.ex; P.range = null; P.menu = false; render(); }
+  else if (ds.range) { P.range = ds.range; render(); }
+  else if (ds.period) { P.period = ds.period; render(); }
+});
+app.addEventListener('input', (e) => {
+  const t = e.target, k = location.hash.slice(5);
+  if (!FLAT[k] || (t.id !== 'log-weight' && t.id !== 'log-reps')) return;
+  const d = saveSet(k, t.id === 'log-weight' ? { w: t.value } : { r: t.value });
+  const l = document.getElementById('nextl'), last = SEQ[FLAT[k].day].indexOf(k) === SEQ[FLAT[k].day].length - 1;
+  if (l && !last) l.textContent = (d.w || d.r) ? 'Save & next' : 'Skip';
+});
+setInterval(() => { const c = document.getElementById('clock'); if (c) c.textContent = clockText(); }, 1000);
+setInterval(tickRest, 250);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') render(); });
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+</script>
+</body>
+</html>
