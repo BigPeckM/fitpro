@@ -1,6 +1,6 @@
 // FitPro offline support: keeps a copy of the app so it opens with no internet.
 // Change the version number whenever index.html changes, so phones get the update.
-const CACHE = 'fitpro-v1';
+const CACHE = 'fitpro-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', (e) => {
